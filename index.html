@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MongoDB CRUD Assignment | Learning Project</title>
+<style>
+:root{--bg:#0b1220;--panel:#111b2e;--panel2:#17243a;--text:#e8eef7;--muted:#9eb0c8;--green:#00ed64;--line:#263750;--blue:#73a9ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1220,#101a2c 60%,#0c1725);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}a{color:var(--green)}.wrap{max-width:1100px;margin:auto;padding:24px}.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:.3px}.brand span{color:var(--green)}.nav a{text-decoration:none;color:var(--muted);margin-left:16px;font-size:14px}.hero{padding:72px 0 38px}.tag{display:inline-block;border:1px solid #216c49;color:var(--green);border-radius:999px;padding:4px 12px;font-size:13px}.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.08;margin:18px 0}.hero h1 span{color:var(--green)}.hero p{max-width:720px;color:var(--muted);font-size:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:28px 0}.card{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:20px}.card h3{margin:0 0 8px}.card p{color:var(--muted);margin:0}.section{padding:36px 0}.section h2{font-size:30px;margin:0 0 12px}.muted{color:var(--muted)}.steps{counter-reset:steps}.step{border-left:2px solid var(--green);padding:8px 0 8px 18px;margin:14px 0}.code{position:relative;background:#07101d;border:1px solid #263750;border-radius:12px;padding:16px;overflow:auto;margin:14px 0}.code pre{margin:0;color:#d8e5f6;font-size:14px;white-space:pre}.copy{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:#17243a;color:var(--text);border-radius:8px;padding:5px 10px;cursor:pointer}.table{width:100%;border-collapse:collapse;margin:16px 0}.table th,.table td{border-bottom:1px solid var(--line);text-align:left;padding:10px}.table th{color:var(--green)}.pill{display:inline-block;background:#1b3048;border:1px solid var(--line);border-radius:8px;padding:3px 8px;margin:3px;color:#cbd9ea;font-size:13px}.footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);margin-top:40px}.btn{display:inline-block;background:var(--green);color:#052111;font-weight:700;border-radius:10px;padding:11px 18px;text-decoration:none;margin-top:10px}.warning{border-left:3px solid #ffbf47;padding:12px 16px;background:#2a2415;border-radius:8px;color:#ffe4a4}details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:650} 
+@media(max-width:650px){.wrap{padding:16px}.nav a{margin-left:8px}.hero{padding:45px 0}.nav{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav"><div class="brand">MongoDB <span>CRUD Lab</span></div><nav><a href="#basics">Basics</a><a href="#crud">CRUD</a><a href="#operators">Operators</a><a href="#library">Use case</a></nav></header>
+<section class="hero"><span class="tag">Beginner practical project</span><h1>Learn MongoDB<br><span>by doing.</span></h1><p>A compact walkthrough of database setup, documents, CRUD operations, query operators, and a practical Library Management example.</p><a class="btn" href="#crud">Explore the commands</a></section>
+<div class="grid"><article class="card"><h3>01 · Database</h3><p>Organize your data into databases and collections.</p></article><article class="card"><h3>02 · CRUD</h3><p>Create, read, update, and delete documents.</p></article><article class="card"><h3>03 · Query operators</h3><p>Filter records using conditions and operators.</p></article><article class="card"><h3>04 · Real-world use</h3><p>Practice using a simple library catalogue.</p></article></div>
+<section id="basics" class="section"><h2>MongoDB basics</h2><p class="muted">MongoDB is a document-oriented NoSQL database. It stores records as BSON documents (a binary representation of JSON-like data).</p>
+<table class="table"><tr><th>Term</th><th>Meaning</th></tr><tr><td>Database</td><td>A container for related collections.</td></tr><tr><td>Collection</td><td>A group of documents, similar in purpose to a table.</td></tr><tr><td>Document</td><td>A record containing fields and values.</td></tr><tr><td>Field</td><td>A property such as name, age, or course.</td></tr><tr><td>_id</td><td>Unique identifier automatically assigned to each document unless supplied.</td></tr></table>
+<div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>use studentDB
+db.createCollection("students")</pre></div></section>
+<section id="crud" class="section"><h2>CRUD operations</h2><p class="muted">CRUD means Create, Read, Update, and Delete.</p>
+<h3>Create · Insert one</h3><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.students.insertOne({
+  name: "Arun",
+  age: 21,
+  course: "MERN Stack",
+  status: "ongoing"
+})</pre></div>
+<h3>Create · Insert many</h3><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.students.insertMany([
+  { name: "Priya", age: 22, course: "Python", status: "completed" },
+  { name: "Rahul", age: 23, course: "MERN Stack", status: "ongoing" },
+  { name: "Divya", age: 20, course: "Java", status: "completed" },
+  { name: "Vijay", age: 24, course: "MERN Stack", status: "completed" }
+])</pre></div>
+<h3>Read · Retrieve all</h3><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.students.find({})</pre></div>
+<h3>Read · Filter</h3><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.students.find({ course: "MERN Stack" })</pre></div>
+<h3>Update · One document</h3><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.students.updateOne(
+  { name: "Arun" },
+  { $set: { status: "completed" } }
+)</pre></div>
+<h3>Update · Multiple documents</h3><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.students.updateMany(
+  { course: "MERN Stack" },
+  { $set: { status: "ongoing" } }
+)</pre></div>
+<h3>Delete · One document</h3><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.students.deleteOne({ name: "Divya" })</pre></div>
+<div class="warning"><strong>Destructive practice command:</strong> This removes every document in the selected collection. Only run it in a disposable practice database.</div><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.students.deleteMany({})</pre></div></section>
+<section id="operators" class="section"><h2>Query operators</h2><p class="muted">Operators let you express comparison, logical, and field-existence conditions.</p>
+<div class="grid"><article class="card"><h3><span class="pill">$gt</span></h3><p>Greater than</p></article><article class="card"><h3><span class="pill">$lt</span></h3><p>Less than</p></article><article class="card"><h3><span class="pill">$in</span></h3><p>Matches a value from a list</p></article><article class="card"><h3><span class="pill">$and</span></h3><p>All conditions must be true</p></article><article class="card"><h3><span class="pill">$or</span></h3><p>At least one condition must be true</p></article><article class="card"><h3><span class="pill">$exists</span></h3><p>Checks if a field exists</p></article></div>
+<h3>$gt · Age above 22</h3><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.students.find({ age: { $gt: 22 } })</pre></div>
+<h3>$lt · Age below 22</h3><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.students.find({ age: { $lt: 22 } })</pre></div>
+<h3>$in · Course is MERN Stack or Python</h3><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.students.find({ course: { $in: ["MERN Stack", "Python"] } })</pre></div>
+<h3>$and · Age over 20 and completed</h3><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.students.find({
+  $and: [{ age: { $gt: 20 } }, { status: "completed" }]
+})</pre></div>
+<h3>$or · Python or completed</h3><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.students.find({
+  $or: [{ course: "Python" }, { status: "completed" }]
+})</pre></div>
+<h3>$exists · Course field exists</h3><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.students.find({ course: { $exists: true } })</pre></div></section>
+<section id="library" class="section"><h2>Real-world use case · Library</h2><p class="muted">A library catalogue stores book details and availability.</p>
+<h3>Insert books</h3><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.books.insertMany([
+  { title: "Atomic Habits", author: "James Clear", category: "Self Help", price: 450, availability: "available" },
+  { title: "Rich Dad Poor Dad", author: "Robert Kiyosaki", category: "Finance", price: 350, availability: "available" },
+  { title: "The Alchemist", author: "Paulo Coelho", category: "Fiction", price: 300, availability: "borrowed" }
+])</pre></div>
+<h3>Search · Self Help books</h3><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.books.find({ category: "Self Help" })</pre></div>
+<h3>Search · Books under ₹400</h3><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.books.find({ price: { $lt: 400 } })</pre></div>
+<h3>Update · Borrow a book</h3><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.books.updateOne(
+  { title: "Atomic Habits" },
+  { $set: { availability: "borrowed" } }
+)</pre></div>
+<h3>Search · Available books</h3><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.books.find({ availability: "available" })</pre></div>
+<h3>Delete · Remove a catalogue entry</h3><div class="code"><button class="copy" onclick="copyCode(this)">Copy</button><pre>db.books.deleteOne({ title: "Rich Dad Poor Dad" })</pre></div></section>
+<section class="section"><h2>Quick revision</h2><details><summary>What does insertOne() do?</summary><p>Adds one document to a collection.</p></details><details><summary>What does find() do?</summary><p>Retrieves documents, optionally matching a filter.</p></details><details><summary>What does $set do?</summary><p>Sets or changes the value of specified fields in an update.</p></details><details><summary>Why use query operators?</summary><p>To search using comparison, logical, list, and existence conditions.</p></details></section>
+<footer class="footer">MongoDB CRUD Assignment · Beginner learning project · Built as a static GitHub Pages site</footer>
+</div>
+<script>function copyCode(btn){const text=btn.parentElement.querySelector('pre').innerText;navigator.clipboard.writeText(text).then(()=>{btn.innerText='Copied!';setTimeout(()=>btn.innerText='Copy',1200)}).catch(()=>{btn.innerText='Select & copy';})}</script>
+</body></html>
